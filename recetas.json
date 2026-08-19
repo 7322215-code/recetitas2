@@ -1,0 +1,158 @@
+[
+  {
+    "id": "tortilla-espanola",
+    "nombre": "Tortilla española",
+    "categoria": "Plato fuerte",
+    "tiempo": "35 min",
+    "porciones": 4,
+    "dificultad": "Media",
+    "imagen": "tortilla.svg",
+    "acento": "mustard",
+    "ingredientes": [
+      { "cantidad": 5, "unidad": "", "nombre": "huevos grandes" },
+      { "cantidad": 4, "unidad": "", "nombre": "papas medianas, en rodajas finas" },
+      { "cantidad": 1, "unidad": "", "nombre": "cebolla blanca, en juliana" },
+      { "cantidad": 200, "unidad": "ml", "nombre": "aceite de oliva" },
+      { "cantidad": 1, "unidad": "cdta", "nombre": "sal" }
+    ],
+    "pasos": [
+      "Pela y corta las papas en rodajas finas. Corta la cebolla en juliana.",
+      "Calienta el aceite en una sartén y fríe las papas y la cebolla a fuego medio-bajo hasta que estén tiernas, unos 15 minutos.",
+      "Escurre bien el aceite y reserva. Bate los huevos con la sal en un tazón grande.",
+      "Mezcla las papas y la cebolla tibias con el huevo batido. Deja reposar 5 minutos.",
+      "Vierte la mezcla en una sartén con un poco de aceite caliente. Cocina 4 minutos, voltea con un plato y cocina 3 minutos más.",
+      "Deja reposar 5 minutos antes de cortar. Se sirve tibia o a temperatura ambiente."
+    ]
+  },
+  {
+    "id": "guacamole",
+    "nombre": "Guacamole clásico",
+    "categoria": "Entrada",
+    "tiempo": "10 min",
+    "porciones": 4,
+    "dificultad": "Fácil",
+    "imagen": "guacamole.svg",
+    "acento": "tile",
+    "ingredientes": [
+      { "cantidad": 3, "unidad": "", "nombre": "aguacates maduros" },
+      { "cantidad": 0.5, "unidad": "", "nombre": "cebolla morada, picada fina" },
+      { "cantidad": 1, "unidad": "", "nombre": "tomate, sin semillas y picado" },
+      { "cantidad": 1, "unidad": "", "nombre": "chile serrano, picado" },
+      { "cantidad": 2, "unidad": "cda", "nombre": "cilantro fresco picado" },
+      { "cantidad": 1, "unidad": "", "nombre": "limón, el jugo" },
+      { "cantidad": 0.5, "unidad": "cdta", "nombre": "sal" }
+    ],
+    "pasos": [
+      "Corta los aguacates por la mitad, retira el hueso y saca la pulpa con una cuchara.",
+      "Machaca la pulpa con un tenedor dejando algo de textura, no debe quedar puré fino.",
+      "Añade la cebolla, el tomate, el chile y el cilantro. Mezcla con cuidado.",
+      "Agrega el jugo de limón y la sal. Prueba y ajusta.",
+      "Sirve de inmediato con totopos, o cubre con plástico pegado a la superficie para evitar que oxide."
+    ]
+  },
+  {
+    "id": "pasta-pesto",
+    "nombre": "Pasta al pesto",
+    "categoria": "Plato fuerte",
+    "tiempo": "20 min",
+    "porciones": 4,
+    "dificultad": "Fácil",
+    "imagen": "pasta.svg",
+    "acento": "tile",
+    "ingredientes": [
+      { "cantidad": 400, "unidad": "g", "nombre": "pasta corta o larga" },
+      { "cantidad": 60, "unidad": "g", "nombre": "hojas de albahaca fresca" },
+      { "cantidad": 40, "unidad": "g", "nombre": "queso parmesano rallado" },
+      { "cantidad": 30, "unidad": "g", "nombre": "piñones o nueces" },
+      { "cantidad": 1, "unidad": "", "nombre": "diente de ajo" },
+      { "cantidad": 100, "unidad": "ml", "nombre": "aceite de oliva" },
+      { "cantidad": 0.5, "unidad": "cdta", "nombre": "sal" }
+    ],
+    "pasos": [
+      "Pon a hervir agua con sal y cocina la pasta según el paquete.",
+      "En una procesadora, combina la albahaca, el ajo, el parmesano y los piñones.",
+      "Con la procesadora en marcha, añade el aceite en hilo hasta lograr una salsa homogénea.",
+      "Sazona con sal al gusto.",
+      "Escurre la pasta reservando un poco del agua de cocción y mezcla con el pesto, aflojando con el agua si hace falta."
+    ]
+  },
+  {
+    "id": "sopa-tomate",
+    "nombre": "Sopa de tomate asado",
+    "categoria": "Sopa",
+    "tiempo": "45 min",
+    "porciones": 4,
+    "dificultad": "Fácil",
+    "imagen": "sopa.svg",
+    "acento": "brick",
+    "ingredientes": [
+      { "cantidad": 1, "unidad": "kg", "nombre": "tomates maduros, en mitades" },
+      { "cantidad": 1, "unidad": "", "nombre": "cebolla, en cuartos" },
+      { "cantidad": 3, "unidad": "", "nombre": "dientes de ajo" },
+      { "cantidad": 500, "unidad": "ml", "nombre": "caldo de verduras" },
+      { "cantidad": 3, "unidad": "cda", "nombre": "aceite de oliva" },
+      { "cantidad": 1, "unidad": "cdta", "nombre": "sal" },
+      { "cantidad": 0.25, "unidad": "cdta", "nombre": "pimienta negra" }
+    ],
+    "pasos": [
+      "Precalienta el horno a 200°C. Coloca los tomates, la cebolla y el ajo en una bandeja con el aceite.",
+      "Asa por 30 minutos hasta que los bordes se doren ligeramente.",
+      "Licúa las verduras asadas con el caldo hasta obtener una textura suave.",
+      "Vierte en una olla, calienta a fuego medio y sazona con sal y pimienta.",
+      "Sirve caliente con un chorrito de aceite de oliva por encima."
+    ]
+  },
+  {
+    "id": "tacos-pastor",
+    "nombre": "Tacos al pastor",
+    "categoria": "Plato fuerte",
+    "tiempo": "40 min",
+    "porciones": 4,
+    "dificultad": "Media",
+    "imagen": "tacos.svg",
+    "acento": "brick",
+    "ingredientes": [
+      { "cantidad": 600, "unidad": "g", "nombre": "carne de cerdo en filetes finos" },
+      { "cantidad": 3, "unidad": "", "nombre": "chiles guajillo, sin semillas" },
+      { "cantidad": 1, "unidad": "", "nombre": "chile ancho, sin semillas" },
+      { "cantidad": 2, "unidad": "", "nombre": "dientes de ajo" },
+      { "cantidad": 0.25, "unidad": "", "nombre": "piña, en trozos pequeños" },
+      { "cantidad": 12, "unidad": "", "nombre": "tortillas de maíz pequeñas" },
+      { "cantidad": 0.5, "unidad": "", "nombre": "cebolla blanca, picada" },
+      { "cantidad": 3, "unidad": "cda", "nombre": "cilantro picado" }
+    ],
+    "pasos": [
+      "Remoja los chiles en agua caliente 10 minutos y licúa con el ajo hasta formar una pasta.",
+      "Marina la carne con la pasta de chiles por al menos 2 horas, idealmente toda la noche.",
+      "Cocina la carne en una sartén o comal muy caliente hasta que esté bien dorada.",
+      "Pica la carne en trozos pequeños y mezcla con la piña salteada.",
+      "Calienta las tortillas, rellena con la carne y corona con cebolla y cilantro picados."
+    ]
+  },
+  {
+    "id": "ensalada-griega",
+    "nombre": "Ensalada griega",
+    "categoria": "Entrada",
+    "tiempo": "15 min",
+    "porciones": 4,
+    "dificultad": "Fácil",
+    "imagen": "ensalada.svg",
+    "acento": "tile",
+    "ingredientes": [
+      { "cantidad": 4, "unidad": "", "nombre": "tomates, en trozos" },
+      { "cantidad": 1, "unidad": "", "nombre": "pepino, en rodajas" },
+      { "cantidad": 0.5, "unidad": "", "nombre": "cebolla morada, en juliana" },
+      { "cantidad": 150, "unidad": "g", "nombre": "queso feta, en cubos" },
+      { "cantidad": 80, "unidad": "g", "nombre": "aceitunas negras" },
+      { "cantidad": 4, "unidad": "cda", "nombre": "aceite de oliva" },
+      { "cantidad": 1, "unidad": "cdta", "nombre": "orégano seco" }
+    ],
+    "pasos": [
+      "Corta los tomates, el pepino y la cebolla y colócalos en un tazón grande.",
+      "Añade el queso feta en cubos y las aceitunas.",
+      "Rocía con el aceite de oliva y espolvorea el orégano.",
+      "Mezcla con cuidado para no deshacer el queso.",
+      "Sirve de inmediato, acompañada de pan de pita si gustas."
+    ]
+  }
+]

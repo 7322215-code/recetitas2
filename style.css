@@ -1,0 +1,540 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+:root {
+  --tile: #1F5C4F;
+  --tile-dark: #163F37;
+  --cream: #FBF3E3;
+  --paper: #F7F0DC;
+  --brick: #C1442D;
+  --mustard: #E4A33D;
+  --ink: #2B2320;
+  --line: #DCC9A3;
+  --sage: #7CA86B;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Work Sans', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius: 14px;
+  --shadow-card: 6px 8px 0 rgba(43, 35, 32, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(43,35,32,0.05) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+/* lock scroll while the recipe sheet is open */
+body.modal-open {
+  overflow: hidden;
+}
+
+::selection { background: var(--mustard); color: var(--ink); }
+
+a { color: inherit; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--brick);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+
+.top {
+  background: var(--tile);
+  color: var(--cream);
+  padding: 28px 20px 46px;
+  position: relative;
+  overflow: hidden;
+}
+
+.top::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 26px;
+  background: var(--cream);
+  clip-path: polygon(0 100%, 2% 40%, 4% 100%, 6% 45%, 8% 100%, 10% 40%, 12% 100%, 14% 45%, 16% 100%, 18% 40%, 20% 100%, 22% 45%, 24% 100%, 26% 40%, 28% 100%, 30% 45%, 32% 100%, 34% 40%, 36% 100%, 38% 45%, 40% 100%, 42% 40%, 44% 100%, 46% 45%, 48% 100%, 50% 40%, 52% 100%, 54% 45%, 56% 100%, 58% 40%, 60% 100%, 62% 45%, 64% 100%, 66% 40%, 68% 100%, 70% 45%, 72% 100%, 74% 40%, 76% 100%, 78% 45%, 80% 100%, 82% 40%, 84% 100%, 86% 45%, 88% 100%, 90% 40%, 92% 100%, 94% 45%, 96% 100%, 98% 40%, 100% 100%);
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  background: var(--cream);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-4deg);
+  box-shadow: 3px 4px 0 rgba(0,0,0,0.15);
+  flex-shrink: 0;
+}
+
+.brand-mark svg { width: 24px; height: 24px; }
+
+.brand h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  opacity: 0.85;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.install-btn {
+  background: var(--mustard);
+  color: var(--ink);
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.18);
+}
+
+/* the app's JS toggles this via style.display, this class covers
+   the case where visibility is instead driven by a class */
+.install-btn.visible { display: inline-flex; }
+
+.hero-line {
+  max-width: 780px;
+  margin: 22px auto 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  opacity: 0.95;
+}
+
+/* ---------- Filters ---------- */
+
+.filters {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 18px 20px 4px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.chip:hover { transform: translateY(-1px); }
+
+.chip.active {
+  background: var(--tile);
+  color: var(--cream);
+  border-color: var(--tile);
+}
+
+/* ---------- Recipe grid ---------- */
+
+.grid {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 10px 20px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+/* card (article.recipe-card) */
+
+.recipe-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: left;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.recipe-card:nth-child(even) { transform: rotate(0.6deg); }
+.recipe-card:nth-child(odd) { transform: rotate(-0.6deg); }
+
+.recipe-card:hover,
+.recipe-card:focus-within {
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow: 8px 10px 0 rgba(43, 35, 32, 0.16);
+}
+
+/* punch-hole detail, drawn in CSS since the markup has no extra div for it */
+.recipe-card::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  z-index: 2;
+}
+
+.recipe-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  background: var(--cream);
+  margin-bottom: 10px;
+}
+
+.recipe-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+.recipe-content { display: flex; flex-direction: column; }
+
+.recipe-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tile-dark);
+  background: rgba(31, 92, 79, 0.1);
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.recipe-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+
+.recipe-content p {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+
+.recipe-info {
+  display: flex;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink);
+  opacity: 0.75;
+  margin-bottom: 12px;
+}
+
+.view-btn {
+  background: var(--tile);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  align-self: flex-start;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.view-btn:hover {
+  background: var(--brick);
+  transform: translateY(-1px);
+}
+
+.view-btn:active {
+  transform: translateY(0);
+  box-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+}
+
+/* ---------- Detail overlay ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 35, 32, 0.55);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+  padding: 0;
+}
+
+/* JS toggles the "show" class (not "open") */
+.overlay.show { display: flex; animation: fadeIn 0.18s ease; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.sheet {
+  background: var(--cream);
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 22px 22px 0 0;
+  border: 2px solid var(--ink);
+  border-bottom: none;
+  animation: slideUp 0.22s ease;
+  position: relative;
+}
+
+@media (min-width: 700px) {
+  .overlay { align-items: center; }
+  .sheet { border-radius: 18px; border-bottom: 2px solid var(--ink); max-height: 88vh; }
+}
+
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.sheet-close {
+  position: sticky;
+  top: 12px;
+  float: right;
+  margin: 12px 12px 0 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+  font-size: 1.1rem;
+  line-height: 1;
+  z-index: 5;
+}
+
+.sheet-hero {
+  aspect-ratio: 16/9;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.sheet-hero img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+.sheet-body { padding: 22px 24px 36px; }
+
+.sheet-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brick);
+  font-weight: 600;
+}
+
+.sheet-body h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin: 4px 0 10px;
+  line-height: 1.1;
+}
+
+.sheet-meta {
+  display: flex;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.sheet-meta span { display: flex; align-items: center; gap: 5px; }
+
+/* servings scaler — signature interactive element */
+
+.scaler {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--paper);
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 22px;
+  width: fit-content;
+}
+
+.scaler button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scaler button:active { background: var(--mustard); }
+
+.scaler-label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  min-width: 92px;
+  text-align: center;
+}
+
+.scaler-label strong { font-size: 1.1rem; }
+
+h3.section-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 6px;
+  margin: 26px 0 12px;
+}
+
+/* ingredients list — plain <li>text</li>, so the "punch" marker
+   is drawn with ::before instead of relying on extra markup */
+
+.ingredients {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ingredients li {
+  position: relative;
+  padding: 9px 4px 9px 26px;
+  border-bottom: 1px dotted var(--line);
+  font-size: 0.95rem;
+}
+
+.ingredients li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--sage);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px dotted var(--line);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.steps li::before {
+  content: counter(step);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--tile);
+  background: rgba(31,92,79,0.1);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  font-family: var(--font-mono);
+  opacity: 0.6;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--cream);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 100;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
